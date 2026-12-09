@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+out/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+
+# Generated code (recreate with `npm run prisma:generate -w api`)
+apps/api/src/generated/
+
+# Environment files: never commit real values.
+# Only the *.example templates are tracked. These patterns do not match .env.example.
+.env
+.env.*
+!.env.example
+
+# Test output
+coverage/
+.nyc_output/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS, editor, and tooling
+.DS_Store
+Thumbs.db
+.idea/
+.vercel/
+*.pem
+.vscode/

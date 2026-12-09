@@ -1,0 +1,25 @@
+# Local development database only. Production uses Neon.
+# These credentials are for a throwaway local DB, not secrets.
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: testbi-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: testbi
+      POSTGRES_PASSWORD: testbi
+      POSTGRES_DB: testbi
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Scripts here run once, when the data volume is first created.
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U testbi -d testbi"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
