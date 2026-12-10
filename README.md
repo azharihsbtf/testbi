@@ -1,5 +1,7 @@
 # TestBI
 
+[![CI](https://github.com/azharihsbtf/testbi/actions/workflows/ci.yml/badge.svg)](https://github.com/azharihsbtf/testbi/actions/workflows/ci.yml)
+
 A bilingual (Indonesian/English) practice platform for Bank Indonesia's **PCPM** written selection, built around timed tryouts and an AI tutor that explains concepts on demand.
 
 > **Status: Week 1 of 14, project skeleton (`v0.1.0-setup`).** The monorepo, tooling, database, and CI are in place. There are no user-facing features yet.
